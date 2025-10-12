@@ -19,4 +19,12 @@ public class ConnectionManager {
     public static Connection getConnectionByDataSource() throws SQLException {
         return getDataSource().getConnection();
     }
+
+    public static Connection getConnectionByDriverManager() throws SQLException {
+        return DriverManager.getConnection(
+                URL.getValue(),
+                USER.getValue(),
+                PASSWORD.getValue()
+        );
+    }
 }
