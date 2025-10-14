@@ -13,10 +13,4 @@ public class Project implements Identifiable {
     private String name;
     private Double budget;
     private LocalDate startDate;
-
-    public Project(String name, Double budget, LocalDate startDate) {
-        this.name = name;
-        this.budget = budget;
-        this.startDate = startDate;
-    }
 }

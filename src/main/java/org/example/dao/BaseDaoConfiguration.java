@@ -25,14 +25,6 @@ public class BaseDaoConfiguration<T extends Identifiable> implements IBaseDao<T>
     private final ResultSetMapper<T> mapper;
     private final PreparedStatementFiller<T> filler;
 
-    /**
-     * Конструктор для универсальной настройки DAO.
-     * @param table Enum-таблица, содержащая имена таблицы и ID-столбца.
-     * @param insertColumns Строка столбцов для INSERT (например: "name, budget, start_date").
-     * @param updateSetClause Строка для SET в UPDATE (например: "name = ?, budget = ?, start_date = ?").
-     * @param mapper Маппер для преобразования ResultSet в T.
-     * @param filler Филлер для заполнения PreparedStatement из T.
-     */
     public BaseDaoConfiguration(Tables table,
                                 String insertColumns,
                                 String updateSetClause,
@@ -46,9 +38,6 @@ public class BaseDaoConfiguration<T extends Identifiable> implements IBaseDao<T>
         this.filler = filler;
     }
 
-    // =================================================================================
-    // 1. SAVE (CREATE)
-    // =================================================================================
     @Override
     public T save(T entity) throws SQLException {
         String placeholders = insertColumns.replaceAll("[^,]+", "?");
