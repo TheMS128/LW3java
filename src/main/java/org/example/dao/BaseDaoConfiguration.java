@@ -48,7 +48,7 @@ public class BaseDaoConfiguration<T extends Identifiable> implements IBaseDao<T>
         try (Connection connection = ConnectionManager.getConnectionByDataSource();
              PreparedStatement ps = connection.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
 
-            filler.fill(ps, entity, false); // isUpdate = false
+            filler.fill(ps, entity, false);
 
             ps.executeUpdate();
 

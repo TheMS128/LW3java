@@ -103,7 +103,7 @@ public class EmployeeDaoTest {
         boolean isDeleted = employeeDao.delete(employeeId);
         assertThat(isDeleted).as("Операция удаления должна быть успешной").isTrue();
 
-        Optional<Employee> foundEmployee = employeeDao.findById(employeeId);
+         Optional<Employee> foundEmployee = employeeDao.findById(employeeId);
         assertThat(foundEmployee).as("Сотрудник не должен быть найден после удаления").isEmpty();
     }
 }
