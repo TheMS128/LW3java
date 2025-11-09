@@ -1,30 +1,25 @@
 package org.example.config;
 
-import com.mysql.cj.jdbc.MysqlDataSource;
+import org.apache.commons.dbcp2.BasicDataSource;
+import org.example.enums.DBConstants;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
 import java.sql.*;
 import javax.sql.DataSource;
 
-import static org.example.enums.DBConstants.*;
-
+@Configuration
+@ComponentScan(basePackages = "org.example")
 public class ConnectionManager {
 
-    private static DataSource getDataSource() {
-        MysqlDataSource dataSource = new MysqlDataSource();
-        dataSource.setURL(URL.getValue());
-        dataSource.setUser(USER.getValue());
-        dataSource.setPassword(PASSWORD.getValue());
+    @Bean
+    public DataSource dataSource() {
+        BasicDataSource dataSource = new BasicDataSource();
+        dataSource.setUrl(DBConstants.URL.getValue());
+        dataSource.setUsername(DBConstants.USER.getValue());
+        dataSource.setPassword(DBConstants.PASSWORD.getValue());
+        dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
         return dataSource;
-    }
-
-    public static Connection getConnectionByDataSource() throws SQLException {
-        return getDataSource().getConnection();
-    }
-
-    public static Connection getConnectionByDriverManager() throws SQLException {
-        return DriverManager.getConnection(
-                URL.getValue(),
-                USER.getValue(),
-                PASSWORD.getValue()
-        );
     }
 }
